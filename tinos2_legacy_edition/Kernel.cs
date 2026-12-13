@@ -16,13 +16,9 @@ namespace tinos2_legacy_edition
 
         protected override void BeforeRun()
         {
-            // Clear screen and wait for 1 second
-            Console.Clear();
-            Thread.Sleep(1000);
-
             //Start loading modules
             Console.WriteLine("loading System Modules, Please wait...");
-            Thread.Sleep(1000);
+
 
            
             this.fsInit = new Fs.FSInit();
@@ -30,7 +26,7 @@ namespace tinos2_legacy_edition
             
 
             this.commandManger = new CommandManager();
-            Thread.Sleep(1000);
+
 
 
             Console.WriteLine("Running vfs tests");
@@ -47,10 +43,6 @@ namespace tinos2_legacy_edition
                 Console.WriteLine("VFS test failed!");
                 Console.WriteLine(ex.Message);
             }
-
-            Thread.Sleep(1000);
-            Console.Clear();
-            Thread.Sleep(1000);
 
             // Load the system to be ready for use
             Console.WriteLine("Welcome to TINOS 2 Legacy edition");

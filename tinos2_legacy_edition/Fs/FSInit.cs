@@ -20,7 +20,7 @@ namespace tinos2_legacy_edition.Fs
         {
             
             Console.WriteLine("Initializing File System Module, Please Wait...");
-            Thread.Sleep(1000);
+
             VFSManager.RegisterVFS(vfs);
             
             Console.WriteLine("File System Module Initialized Successfully");
