@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Text;
 using Cosmos.System.FileSystem.VFS;
 
 namespace tinos2_legacy_edition.Applications.Utilities.Nano
@@ -27,7 +29,13 @@ namespace tinos2_legacy_edition.Applications.Utilities.Nano
                     VFSManager.CreateFile(path);
                 }
 
-                System.IO.File.WriteAllText(path, text);
+                using (Stream stream = VFSManager.GetFileStream(path))
+                {
+                    stream.SetLength(0);
+                    byte[] content = Encoding.UTF8.GetBytes(text);
+                    stream.Write(content, 0, content.Length);
+                }
+
                 message = "Saved " + filename;
                 return true;
             }
@@ -45,7 +53,12 @@ namespace tinos2_legacy_edition.Applications.Utilities.Nano
                 string path = GetFilePath(filename);
                 if (VFSManager.FileExists(path))
                 {
-                    buffer.SetText(System.IO.File.ReadAllText(path));
+                    using (Stream stream = VFSManager.GetFileStream(path))
+                    using (StreamReader reader = new StreamReader(stream))
+                    {
+                        buffer.SetText(reader.ReadToEnd());
+                    }
+
                     message = "Loaded " + filename;
                 }
                 else
