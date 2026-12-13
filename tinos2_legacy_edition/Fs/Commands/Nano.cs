@@ -18,7 +18,8 @@ namespace tinos2_legacy_edition.Fs.Commands
 
         public override string Execute(string[] args)
         {
-            tinos2_legacy_edition.Applications.Utilities.Nano.Nano.Edit();
+            string fileName = args.Length == 0 ? null : string.Join(" ", args);
+            tinos2_legacy_edition.Applications.Utilities.Nano.Nano.Edit(fileName);
             return "";
         }
     }
