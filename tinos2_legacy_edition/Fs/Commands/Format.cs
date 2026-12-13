@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using tinos2_legacy_edition.Commands;
+using tinos2_legacy_edition.Fs;
 
 namespace tinos2_legacy_edition.Fs.Commands
 {
@@ -17,49 +18,62 @@ namespace tinos2_legacy_edition.Fs.Commands
 
         public override string Execute(string[] args)
         { 
-            Console.WriteLine("Welcome to guided Formatting utility");
+            InteractiveTool();
+            return "";
+            
+        }
 
-            var drives = VFSManager.GetDisks();
-            Console.WriteLine("Found the following drives: " + drives.Count);
+        public void InteractiveTool()
+        {
+            PartManager partManager = new PartManager();
 
             while (true)
             {
-                Console.WriteLine("Please enter the drive you want to format (e.g. 0:)");
-                var input = Console.ReadLine();
-
-                if (input == "0:")
+                Console.WriteLine("Partition Management Tool");
+                Console.WriteLine("1. Create Partition");
+                Console.WriteLine("2. Delete Partition");
+                Console.WriteLine("3. List Partitions");
+                Console.WriteLine("4. Format Partition");
+                Console.WriteLine("5. Exit");
+                Console.Write("Select an option: ");
+                string input = Console.ReadLine();
+                int option;
+                if (!int.TryParse(input, out option))
                 {
-                    // Assuming the first disk in the list corresponds to "0:"
-                    if (drives.Count > 0)
-                    {
-                        var blockDevice = drives[0].Host; // Access the Host property of the Disk object
-                        if (blockDevice != null)
-                        {
-                            Disk disk = new(blockDevice);
-                            Console.WriteLine("Formatting drive.....");
-                            disk.FormatPartition(0, "FAT", true);
-                        }
-                        else
-                        {
-                            Console.WriteLine("Invalid drive specified.");
-                        }
-                    }
-                    else
-                    {
-                        Console.WriteLine("No drives available to format.");
-                    }
+                    Console.WriteLine("Invalid input. Please enter a number.");
+                    continue;
                 }
-
-                if (input == "exit")
+                switch (option)
                 {
-                    break;
+                    case 1:
+                        Console.Write("Enter partition size in MB: ");
+                        int size = int.Parse(Console.ReadLine());
+                        Console.Write("Enter partition name: ");
+                        string name = Console.ReadLine();
+                        partManager.Create(size, name);
+                        break;
+                    case 2:
+                        Console.Write("Enter partition index to delete: ");
+                        int deleteIndex = int.Parse(Console.ReadLine());
+                        partManager.Delete(deleteIndex);
+                        break;
+                    case 3:
+                        partManager.ListPartitions();
+                        break;
+                    case 4:
+                        Console.Write("Enter partition index to format: ");
+                        int formatIndex = int.Parse(Console.ReadLine());
+                        Console.Write("Enter file system type (e.g., FAT32, NTFS): ");
+                        string fsType = Console.ReadLine();
+                        partManager.FormatPartition(formatIndex, fsType);
+                        break;
+                    case 5:
+                        return; // Exit the tool
+                    default:
+                        Console.WriteLine("Invalid option. Please try again.");
+                        break;
                 }
-
-                
             }
-
-            return "";
-            
         }
     }
 }
