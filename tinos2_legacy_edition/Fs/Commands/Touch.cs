@@ -20,6 +20,7 @@ namespace tinos2_legacy_edition.Fs.Commands
             {
                 Console.WriteLine("Usage: touch [filename]");
                 Console.WriteLine("Type 'touch help' for more information.");
+                return "";
             }
 
             try

@@ -34,7 +34,8 @@ namespace tinos2_legacy_edition.Fs.Commands
                 Console.WriteLine("2. Delete Partition");
                 Console.WriteLine("3. List Partitions");
                 Console.WriteLine("4. Format Partition");
-                Console.WriteLine("5. Exit");
+                Console.WriteLine("5. Show partition info");
+                Console.WriteLine("6. Exit");
                 Console.Write("Select an option: ");
                 string input = Console.ReadLine();
                 int option;
@@ -68,6 +69,10 @@ namespace tinos2_legacy_edition.Fs.Commands
                         partManager.FormatPartition(formatIndex, fsType);
                         break;
                     case 5:
+                        Disk disk = new Disk(VFSManager.GetDisks()[0].Host);
+                        disk.Partitions.ForEach(p => Console.WriteLine($"Root path: {p.RootPath}, Mounted FS: {p.MountedFS} "));
+                        break;
+                    case 6:
                         return; // Exit the tool
                     default:
                         Console.WriteLine("Invalid option. Please try again.");

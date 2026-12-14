@@ -33,7 +33,18 @@ namespace tinos2_legacy_edition.Applications.Utilities.Nano
 
         public string GetText()
         {
-            return string.Join("\n", lines);
+            string text = "";
+            for (int i = 0; i < lines.Count; i++)
+            {
+                if (i > 0)
+                {
+                    text += "\n";
+                }
+
+                text += lines[i];
+            }
+
+            return text;
         }
 
         public void SetText(string text)
